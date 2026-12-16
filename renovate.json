@@ -1,0 +1,15 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"packageRules": [
+		{
+			"matchPackageNames": ["*"],
+			"enabled": false
+		},
+		{
+			"description": "Only the API contract, released as api-v<version> tags on codeWalk-backend",
+			"matchPackageNames": ["codewalk-api"],
+			"enabled": true,
+			"extractVersion": "^api-v(?<version>.+)$"
+		}
+	]
+}
