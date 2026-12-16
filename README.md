@@ -25,10 +25,19 @@ A pre-commit hook (Husky) runs Biome on staged files, fixes what it can and stag
 
 ## API client
 
-The typed API client is added once the backend publishes its first contract tag, `api-v1.0.0`. It is installed from that tag:
+`src/api.ts` is a typed client for the backend, made with `openapi-fetch`. Its types come from the API contract, `codewalk-api`, installed from a backend tag:
 
-```bash
-bun add github:sudarshan233/codeWalk-backend#api-v1.0.0
+```json
+"codewalk-api": "github:sudarshan233/codeWalk-backend#api-v1.0.0"
 ```
+
+If the contract changes shape (a path or field renamed or removed), `bun run typecheck` fails.
+
+```ts
+import { api } from "./api";
+const { data, error } = await api.GET("/health"); // data.status is "ok" | "unavailable"
+```
+
+Set the backend address in `VITE_API_URL`, for example in a `.env.local` file: `VITE_API_URL=http://localhost:8080`.
 
 Renovate opens a pull request when a newer `api-v*` tag appears.
