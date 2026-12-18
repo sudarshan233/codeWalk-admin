@@ -5,3 +5,7 @@ export function App() {
 		</main>
 	);
 }
+
+export function debugMe(): void {
+	debugger;
+}
